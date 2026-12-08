@@ -382,65 +382,26 @@ export async function extractPdfTextBrowser(
 
 export async function pdfToDocxBrowser(
   bytes: Uint8Array,
-  options: { preservePageBreaks?: boolean; onProgress?: (pct: number) => void } = {}
-): Promise<{ blob: Blob; pageCount: number; wordCount: number }> {
-  const { preservePageBreaks = true, onProgress } = options;
-  const extracted = await extractPdfTextBrowser(bytes, (pct) => onProgress?.(Math.round(pct * 0.7)));
-
-  if (extracted.wordCount === 0) {
-    throw new Error(
-      'No selectable text was found in this PDF. It appears to be a scanned image-only PDF without an embedded OCR text layer.'
-    );
-  }
-
-  const { Document, Packer, Paragraph, TextRun, PageBreak, HeadingLevel } = await import('docx');
-
-  const children: InstanceType<typeof Paragraph>[] = [];
-
-  extracted.pages.forEach((page, pageIdx) => {
-    if (pageIdx > 0 && preservePageBreaks) {
-      children.push(new Paragraph({ children: [new PageBreak()] }));
-    }
-
-    if (page.lines.length === 0) {
-      children.push(new Paragraph({ text: '' }));
-      return;
-    }
-
-    page.lines.forEach((line, lineIdx) => {
-      const looksLikeHeading =
-        lineIdx === 0 && line.length > 2 && line.length <= 80 && !line.endsWith('.');
-      if (looksLikeHeading) {
-        children.push(
-          new Paragraph({
-            heading: HeadingLevel.HEADING_2,
-            spacing: { before: 160, after: 120 },
-            children: [new TextRun({ text: line, bold: true })],
-          })
-        );
-      } else {
-        children.push(
-          new Paragraph({
-            spacing: { after: 120 },
-            children: [new TextRun({ text: line })],
-          })
-        );
-      }
-    });
+  options: {
+    mode?: 'editable' | 'original-layout';
+    preservePageBreaks?: boolean;
+    renderDpi?: number;
+    imageFormat?: 'jpg' | 'png';
+    password?: string;
+    signal?: AbortSignal;
+    onProgress?: (pct: number, stage?: string) => void;
+  } = {}
+) {
+  const { convertPdfToWordBrowser } = await import('./pdf-to-word/browser-engine');
+  return convertPdfToWordBrowser(bytes, {
+    mode: options.mode ?? 'editable',
+    preservePageBreaks: options.preservePageBreaks ?? true,
+    renderDpi: options.renderDpi ?? 200,
+    imageFormat: options.imageFormat ?? 'jpg',
+    password: options.password,
+    signal: options.signal,
+    onProgress: (pct, stage) => options.onProgress?.(pct, stage),
   });
-
-  const doc = new Document({
-    sections: [
-      {
-        properties: {},
-        children,
-      },
-    ],
-  });
-
-  const blob = await Packer.toBlob(doc);
-  onProgress?.(100);
-  return { blob, pageCount: extracted.totalPages, wordCount: extracted.wordCount };
 }
 
 export async function wordToPdfBrowser(

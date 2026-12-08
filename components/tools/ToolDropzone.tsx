@@ -154,9 +154,11 @@ export function ToolErrorBanner({
 export function ToolProcessingBar({
   label,
   progress,
+  onCancel,
 }: {
   label: string;
   progress: number;
+  onCancel?: () => void;
 }) {
   const pct = Math.max(5, Math.min(100, Math.round(progress)));
   return (
@@ -165,13 +167,24 @@ export function ToolProcessingBar({
       className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5"
     >
       <div className="flex items-center justify-between gap-4 text-sm">
-        <span className="inline-flex items-center gap-2 font-medium text-zinc-900 dark:text-zinc-100">
-          <Loader2 className="h-4 w-4 animate-spin text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-          {label}
+        <span className="inline-flex items-center gap-2 font-medium text-zinc-900 dark:text-zinc-100 min-w-0">
+          <Loader2 className="h-4 w-4 shrink-0 animate-spin text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+          <span className="truncate">{label}</span>
         </span>
-        <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
-          {pct}%
-        </span>
+        <div className="flex items-center gap-3 shrink-0">
+          <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
+            {pct}%
+          </span>
+          {onCancel && (
+            <button
+              type="button"
+              onClick={onCancel}
+              className="rounded-md border border-zinc-300 dark:border-zinc-700 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+            >
+              Cancel
+            </button>
+          )}
+        </div>
       </div>
       <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
         <div

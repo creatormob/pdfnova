@@ -3,11 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getToolBySlug, PDF_TOOLS } from '@/lib/tools-registry';
 import { ToolPageLayout } from '@/components/tools/ToolPageLayout';
-import { OrganizeToolsWorkspace } from '@/components/tools/OrganizeToolsWorkspace';
-import { ConvertToolsWorkspace } from '@/components/tools/ConvertToolsWorkspace';
-import { OptimizeToolsWorkspace } from '@/components/tools/OptimizeToolsWorkspace';
-import { EditSecurityToolsWorkspace } from '@/components/tools/EditSecurityToolsWorkspace';
-import { AiDocumentWorkspace } from '@/components/tools/AiDocumentWorkspace';
+import { ToolWorkspaceLoader } from '@/components/tools/ToolWorkspaceLoader';
 
 export const dynamicParams = false;
 
@@ -59,16 +55,7 @@ export default async function ToolSlugPage({
 
   return (
     <ToolPageLayout tool={tool}>
-      {tool.category === 'organize' && <OrganizeToolsWorkspace slug={tool.slug} />}
-      {tool.category === 'convert' && <ConvertToolsWorkspace slug={tool.slug} />}
-      {tool.category === 'optimize' && <OptimizeToolsWorkspace slug={tool.slug} />}
-      {tool.category === 'edit' && <EditSecurityToolsWorkspace slug={tool.slug} />}
-      {tool.category === 'ai' && (
-        <AiDocumentWorkspace
-          slug={tool.slug}
-          initialTab={tool.slug === 'chat-with-pdf' ? 'chat' : 'summarize'}
-        />
-      )}
+      <ToolWorkspaceLoader category={tool.category} slug={tool.slug} />
     </ToolPageLayout>
   );
 }

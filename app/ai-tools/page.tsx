@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
-import { AiDocumentWorkspace } from '@/components/tools/AiDocumentWorkspace';
+import { ToolWorkspaceLoader } from '@/components/tools/ToolWorkspaceLoader';
 
 export const metadata: Metadata = {
   title: 'AI PDF Tools – Summarize, Chat, Translate & Extract Tables | PDFNova',
@@ -40,7 +40,7 @@ export default function AiToolsPage() {
       </div>
 
       <div className="mt-8 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 sm:p-8">
-        <AiDocumentWorkspace initialTab="summarize" slug="ai-tools" />
+        <ToolWorkspaceLoader category="ai" initialTab="summarize" slug="ai-tools" />
       </div>
     </div>
   );

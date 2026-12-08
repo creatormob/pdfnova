@@ -592,7 +592,7 @@ export const PDF_TOOLS: PdfToolDefinition[] = [
     slug: 'pdf-to-word',
     title: 'PDF to Word',
     shortTitle: 'PDF to Word',
-    shortDescription: 'Extract selectable PDF text and paragraphs into an editable DOCX file.',
+    shortDescription: 'Convert PDFs into Editable Word or visual Original Layout DOCX files.',
     category: 'convert',
     icon: 'FileType',
     popular: true,
@@ -602,36 +602,36 @@ export const PDF_TOOLS: PdfToolDefinition[] = [
     multiple: false,
     seoTitle: 'PDF to Word Converter Online Free – PDF to DOCX | PDFNova',
     seoDescription:
-      'Convert selectable PDF documents into editable Microsoft Word (.docx) files right in your browser. Private local text extraction with PDFNova.',
-    h1: 'Convert PDF to Editable Word (DOCX)',
+      'Convert PDF to Microsoft Word (.docx) locally in your browser. Choose Editable Word for tables and text, or Original Layout for exact visual fidelity.',
+    h1: 'Convert PDF to Word (DOCX)',
     subtitle:
-      'Extract text, line structure, and page breaks from your PDF into a valid .docx file you can edit in Microsoft Word, Google Docs, or LibreOffice.',
+      'Reconstruct headings, paragraphs, columns, tables, links, and images into an Editable Word document — or preserve exact slide and visual fidelity with Original Layout mode.',
     howToSteps: [
       {
         title: 'Upload your PDF document',
-        detail: 'Choose any text-based PDF file to inspect and extract its content locally.',
+        detail: 'Drop any PDF file up to 50 MB. Password-protected PDFs can be unlocked with your authorized password during conversion.',
       },
       {
-        title: 'Review extraction options',
-        detail: 'Choose whether to preserve page breaks between PDF pages inside the generated Word document.',
+        title: 'Choose Editable Word or Original Layout',
+        detail: 'Pick Editable Word to edit reconstructed paragraphs, tables, and columns, or Original Layout to preserve exact illustrations, logos, and visual design.',
       },
       {
-        title: 'Download valid DOCX',
-        detail: 'Save the generated .docx file and open it immediately in Word or Google Docs.',
+        title: 'Download your valid DOCX file',
+        detail: 'Save the verified .docx file and open it immediately in Microsoft Word, LibreOffice Writer, or Google Docs.',
       },
     ],
     faqs: [
       {
-        q: 'Does PDF to Word work on scanned image-only PDFs?',
-        a: 'Client-side extraction reads embedded selectable text layers. Scanned image-only PDFs without embedded OCR text will report zero selectable text rather than generating a blank broken document.',
+        q: 'What is the difference between Editable Word and Original Layout?',
+        a: 'Editable Word reconstructs headings, paragraphs, tables, columns, hyperlinks, headers, footers, and extracted images as native Word elements you can edit. Original Layout renders each PDF page at high resolution onto matching Word page dimensions so complex decks, diagrams, and branding look identical to the PDF, though text inside those page images cannot be edited.',
       },
       {
-        q: 'Will exact multi-column magazine layouts be preserved?',
-        a: 'Browser-based PDF to Word prioritizes clean, editable paragraphs and reliable .docx structure. Complex overlapping columns, vector diagrams, or decorative magazine grids may require minor layout adjustments in Word.',
+        q: 'Does PDF to Word work on scanned image-only PDFs or presentation decks?',
+        a: 'Yes. Original Layout mode preserves scanned pages and visual pitch decks 1:1 with exact aspect ratio. In Editable Word mode, pages without an embedded selectable text layer are preserved as embedded images with a clear notice rather than producing blank pages.',
       },
     ],
     limitationsNote:
-      'Extracts embedded selectable text into a standards-compliant .docx file. Complex multi-column layouts, embedded vector drawings, and scanned image-only PDFs (without an OCR text layer) cannot be reconstructed pixel-for-pixel in the browser.',
+      'Editable Word reconstructs native text, tables, columns, hyperlinks, and embedded raster images locally in your browser; intricate custom vector illustrations or overlapping desktop-publishing layouts may shift slightly compared to the PDF. Use Original Layout mode whenever exact pixel-accurate appearance is more important than inline text editing.',
     relatedSlugs: ['word-to-pdf', 'pdf-summarizer', 'pdf-to-jpg', 'compress-pdf'],
   },
 
